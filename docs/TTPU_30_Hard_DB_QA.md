@@ -33,8 +33,8 @@ Ushbu qo‘llanma 2 kishilik jamoa (`Fayzulla Lutfullaev & Partner`) uchun ustoz
 ### 6. Qaysi jadvalda `CHECK` constraintlar ishlatilgan?
 - **Javob:** `users.wallet_balance >= 0` (manfiy balansga ruxsat yo‘q), `promo_codes.discount_pct BETWEEN 1 AND 80`, `promo_codes.used_count <= max_uses`, `reviews.rating BETWEEN 1 AND 5`, `events.status IN ('ON_SALE','SOLD_OUT','CANCELLED','COMPLETED')`, `resale_listings.asking_price > 0`.
 
-### 7. Nega `users` jadvalida bitta `role` ustuni ishlatilgan, alohida `roles` jadvali emas?
-- **Javob:** Platformada rollar soni qat'iy 3 ta (`ADMIN`, `ORGANIZER`, `CUSTOMER`) va `CHECK (role IN (...))` bilan domenni nazorat qilamiz. Har bir foydalanuvchi bitta aniq rolga ega bo‘lgani uchun ortiqcha JOIN qilmasdan tez RBAC tekshiruvi ta'minlanadi.
+### 7. Nega `users` jadvalida bitta `role` ustuni va `is_active` flag ishlatilgan, alohida `roles` jadvali emas?
+- **Javob:** Platformada rollar soni qat'iy 3 ta (`ADMIN`, `ORGANIZER`, `CUSTOMER`) va `CHECK (role IN (...))` bilan domenni nazorat qilamiz. Har bir foydalanuvchi bitta aniq rolga ega bo‘lgani uchun ortiqcha JOIN qilmasdan tez RBAC tekshiruvi ta'minlanadi. `is_active CHECK (is_active IN (0, 1))` esa Admin Console’dan hisobni bir zumda bloklash (`scalper_bot99`) va mavjud Bearer tokenlarni zudlik bilan bekor qilish imkonini beradi.
 
 ---
 
@@ -132,8 +132,8 @@ Ushbu qo‘llanma 2 kishilik jamoa (`Fayzulla Lutfullaev & Partner`) uchun ustoz
 ### 26. SQL Injection hujumidan loyiha qanday himoyalangan?
 - **Javob:** Barcha backend SQL so‘rovlarida 100% **parameterized prepared statements** (`?` placeholderlar) ishlatilgan — hech qayerda foydalanuvchi kiritmasi SQL string’ga qo‘shilmaydi. Custom SQL Console esa OS darajasida `file:stagepass.db?mode=ro` (read-only) rejimda ochiladi va barcha DML/DDL kalit so‘zlarni (`DELETE`, `DROP`, `UPDATE`, `;`) bloklaydi.
 
-### 27. Parollar va sessiyalar qanday himoyalangan?
-- **Javob:** Parollar ochiq matnda saqlanmaydi (`SHA-256` salted hash). Kirishdan so‘ng server `HMAC-SHA256` imzoli va muddati cheklangan token beradi; har bir himoyalangan endpoint (`require_roles('ADMIN', 'ORGANIZER')`) rolni baza ma'lumoti bilan tekshirib, ruxsatsiz so‘rovga `HTTP 403 Forbidden` qaytaradi.
+### 27. Parollar, sessiyalar va RBAC qanday himoyalangan?
+- **Javob:** Parollar hech qachon ochiq matnda saqlanmaydi — har bir foydalanuvchi uchun alohida random salt bilan **`PBKDF2-HMAC-SHA256`** (`120,000` iteratsiya, `hmac.compare_digest` constant-time tekshiruv) ishlatiladi. Kirishdan so‘ng server `HMAC-SHA256` imzoli Bearer token beradi; har bir himoyalangan endpoint (`require_roles(...)`) ham foydalanuvchi rolini, ham `users.is_active = 1` holatini baza orqali tekshiradi — bloklangan hisoblar va ruxsatsiz rollar darhol `HTTP 403 Forbidden` oladi. `DB Inspector` (`/api/db/*`) va `Users & Roles` (`/api/admin/*`) faqat `ADMIN` uchun ochiq, frontendda esa birorta ham hardcoded parol yoki demo-tugma yo‘q.
 
 ### 28. SQLite bilan Oracle APEX (`database/oracle_apex_full.sql`) o‘rtasida qanday sintaksis farqlari bor?
 - **Javob:**
@@ -146,5 +146,5 @@ Ushbu qo‘llanma 2 kishilik jamoa (`Fayzulla Lutfullaev & Partner`) uchun ustoz
 ### 29. Kamera QR Turnstile skayneri qanday ishlaydi? Qayta kirishga urinsa nima bo‘ladi?
 - **Javob:** Chiptadagi QR kodlar haqiqiy **ISO/IEC 18004** standartida generatsiya qilinadi (`qrcode`). Organizer Portal’dagi kamera `jsQR` bilan kodni (`SP-5001`) o‘qiydi → `GET /api/tickets/verify/{code}` → agar `VALID` bo‘lsa `POST /api/tickets/{id}/checkin` orqali `ticket_status = 'USED'` va `checked_in_at = datetime('now')` qiladi (`ENTRY GRANTED`). Xuddi shu QR 2-marta ko‘rsatilsa `ticket_status = 'USED'` bo‘lgani uchun qizil `ACCESS DENIED` va signal beradi.
 
-### 30. Agar bu tizim 100,000 foydalanuvchiga kengaysa, bazada nimani o‘zgartirar edingiz?
-- **Javob:** SQLite o‘rniga **PostgreSQL / Oracle RAC** ga o‘tkazamiz (chunki bizning SQL standart va `oracle_apex_full.sql` tayyor), `seat_holds` uchun Redis TTL + DB fallback ishlatamiz, WebSocket hub’ni Redis Pub/Sub orqali bir nechta serverga bo‘lamiz va `audit_logs` jadvalini oylar bo‘yicha **table partitioning** qilamiz.
+### 30. Tizim arxitekturasi qanday tashkil etilgan va 100,000 foydalanuvchiga qanday kengayadi?
+- **Javob:** Backend **Clean Layered Architecture** asosida 4 qatlamga ajratilgan: `core/` (Config, SQLite WAL Factory, PBKDF2/RBAC, WebSocket Hub), `schemas/` (Pydantic DTOs), `services/` (6 ta ACID `SAVEPOINT` Unit-of-Work), `routers/` (7 ta bounded controller) — xuddi C# ASP.NET Core (`Program.cs`, `IOptions`, `IDbConnectionFactory`, `Services`, `ApiControllers`) kabi. Hozir tizim Docker + Render.com (`https://stagepass-tashkent.onrender.com/`) da 1 yillik (1,147 buyurtma, 2,564 chipta, 502M+ UZS) baza bilan jonli ishlaydi. 100k+ foydalanuvchiga kengayganda faqat `core/database.py` adapterini **PostgreSQL / Oracle RAC** ga almashtiramiz (`database/oracle_apex_full.sql` tayyor), `seat_holds` va WebSocket Hub uchun Redis Pub/Sub qo‘shamiz hamda `audit_logs` ni oylar bo‘yicha **table partitioning** qilamiz.

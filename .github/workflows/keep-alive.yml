@@ -1,0 +1,28 @@
+name: Keep Render Service Awake
+
+on:
+  schedule:
+    # Ping Render every 10 minutes (Render free tier sleeps after 15 min idle)
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  keep-alive:
+    name: Ping Render Health Endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Send HTTP keep-alive ping
+        env:
+          # Override in GitHub Repo Settings -> Secrets and variables -> Actions -> Variables -> RENDER_URL
+          TARGET_URL: ${{ vars.RENDER_URL || 'https://stagepass-tashkent.onrender.com' }}
+        run: |
+          echo "Pinging ${TARGET_URL}/ping ..."
+          HTTP_CODE=$(curl -sS -o /tmp/ping_out.txt -w "%{http_code}" --retry 3 --retry-delay 5 --max-time 45 "${TARGET_URL}/ping")
+          echo "HTTP Status: ${HTTP_CODE}"
+          cat /tmp/ping_out.txt
+          echo ""
+          if [ "${HTTP_CODE}" -lt 200 ] || [ "${HTTP_CODE}" -ge 300 ]; then
+            echo "Keep-alive ping returned non-2xx status: ${HTTP_CODE}"
+            exit 1
+          fi

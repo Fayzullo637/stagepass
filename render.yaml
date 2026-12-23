@@ -7,7 +7,7 @@ services:
     dockerfilePath: ./Dockerfile
     plan: free
     region: frankfurt
-    healthCheckPath: /api/health
+    healthCheckPath: /ping
     autoDeploy: true
     envVars:
       - key: STAGEPASS_APP_ENV

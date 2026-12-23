@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="STAGEPASS Tashkent Live Event Ticketing &amp; Relational Database Platform">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#111116"/>
+      <stop offset="100%" stop-color="#19121A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#FF2E54" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#FF2E54" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF2E54"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dark Obsidian Card -->
+  <rect x="0" y="0" width="1280" height="340" rx="18" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1280" height="340" rx="18" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1278" height="338" rx="17" fill="none" stroke="#27272A" stroke-width="2"/>
+
+  <!-- Subtle Curved Arena Seat-Map Wireframe Graphic (Right Side) -->
+  <g transform="translate(1022, 56) scale(0.9)" opacity="0.92">
+    <!-- Stage pill -->
+    <rect x="-66" y="0" width="132" height="24" rx="12" fill="#18181D" stroke="#FF2E54" stroke-width="1.5"/>
+    <text x="0" y="16" text-anchor="middle" fill="#FF2E54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" letter-spacing="2">MAIN STAGE</text>
+
+    <!-- Curved Arena Arcs -->
+    <path d="M -115 62 A 145 145 0 0 0 115 62" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.55" stroke-dasharray="6 6"/>
+    <path d="M -148 92 A 185 185 0 0 0 148 92" fill="none" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.35"/>
+    <path d="M -180 124 A 225 225 0 0 0 180 124" fill="none" stroke="#10B981" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="6 6"/>
+    <path d="M -205 158 A 260 260 0 0 0 205 158" fill="none" stroke="#10B981" stroke-width="2" stroke-opacity="0.3"/>
+    <path d="M -226 194 A 295 295 0 0 0 226 194" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="6 6"/>
+
+    <!-- Seat Dots (VIP Gold, Lower Emerald, Balcony Sky, Selected Crimson) -->
+    <g>
+      <circle cx="-72" cy="84" r="5" fill="#F59E0B"/>
+      <circle cx="-44" cy="94" r="5" fill="#F59E0B"/>
+      <circle cx="-15" cy="99" r="5.5" fill="#FF2E54"/>
+      <circle cx="15" cy="99" r="5.5" fill="#FF2E54"/>
+      <circle cx="44" cy="94" r="5" fill="#F59E0B"/>
+      <circle cx="72" cy="84" r="5" fill="#3F3F46"/>
+
+      <circle cx="-112" cy="126" r="4.5" fill="#10B981"/>
+      <circle cx="-78" cy="142" r="4.5" fill="#10B981"/>
+      <circle cx="-40" cy="152" r="4.5" fill="#3F3F46"/>
+      <circle cx="0" cy="156" r="4.5" fill="#10B981"/>
+      <circle cx="40" cy="152" r="4.5" fill="#10B981"/>
+      <circle cx="78" cy="142" r="4.5" fill="#A855F7"/>
+      <circle cx="112" cy="126" r="4.5" fill="#10B981"/>
+
+      <circle cx="-142" cy="184" r="4" fill="#0EA5E9"/>
+      <circle cx="-98" cy="204" r="4" fill="#0EA5E9"/>
+      <circle cx="-50" cy="216" r="4" fill="#3F3F46"/>
+      <circle cx="0" cy="220" r="4" fill="#0EA5E9"/>
+      <circle cx="50" cy="216" r="4" fill="#0EA5E9"/>
+      <circle cx="98" cy="204" r="4" fill="#0EA5E9"/>
+      <circle cx="142" cy="184" r="4" fill="#3F3F46"/>
+    </g>
+  </g>
+
+  <!-- Brand Icon Badge -->
+  <g transform="translate(64, 58)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#FF2E54"/>
+    <path d="M12 18a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3a2.5 2.5 0 0 0 0 5v3a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2v-3a2.5 2.5 0 0 0 0-5v-3z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="22" y1="16" x2="22" y2="31" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
+    <text x="58" y="20" fill="#FF2E54" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" letter-spacing="2">TASHKENT LIVE BOX OFFICE</text>
+    <text x="58" y="38" fill="#A1A1AA" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="500">TTPU Software Engineering · Databases Platform</text>
+  </g>
+
+  <!-- Main Wordmark & Subtitle -->
+  <text x="64" y="176" fill="#FFFFFF" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="64" font-weight="900" letter-spacing="-2">STAGEPASS</text>
+  <rect x="64" y="192" width="142" height="4" rx="2" fill="url(#accent)"/>
+  <text x="64" y="228" fill="#D4D4D8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="400">Multi-Venue Interactive 2D/3D Seat Maps, Live WebSocket Holds &amp; ACID SQL Architecture</text>
+
+  <!-- Crisp Metric Pills -->
+  <g transform="translate(64, 258)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="142" height="32" rx="6" fill="#18181D" stroke="#27272A"/>
+    <text x="71" y="20" text-anchor="middle" fill="#FAFAFA">22 TABLES · 3NF</text>
+
+    <rect x="154" y="0" width="122" height="32" rx="6" fill="#18181D" stroke="#27272A"/>
+    <text x="215" y="20" text-anchor="middle" fill="#10B981">22 SQL QUERIES</text>
+
+    <rect x="288" y="0" width="112" height="32" rx="6" fill="#18181D" stroke="#27272A"/>
+    <text x="344" y="20" text-anchor="middle" fill="#F59E0B">8 TRIGGERS</text>
+
+    <rect x="412" y="0" width="136" height="32" rx="6" fill="#18181D" stroke="#27272A"/>
+    <text x="480" y="20" text-anchor="middle" fill="#FF2E54">6 ACID SAVEPOINTS</text>
+
+    <rect x="560" y="0" width="132" height="32" rx="6" fill="#18181D" stroke="#27272A"/>
+    <text x="626" y="20" text-anchor="middle" fill="#38BDF8">5 TASHKENT VENUES</text>
+  </g>
+</svg>

@@ -25,7 +25,13 @@ from backend.schemas.auth import (
 router = APIRouter(tags=["Auth & Account"])
 
 
-@router.get("/api/health")
+@router.api_route("/ping", methods=["GET", "HEAD"])
+def ping():
+    """Ultra-lightweight keep-alive probe for Render / UptimeRobot / GitHub Actions (zero DB I/O)."""
+    return {"ok": True, "service": "stagepass"}
+
+
+@router.api_route("/api/health", methods=["GET", "HEAD"])
 def health():
     with get_db() as conn:
         events_count = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]

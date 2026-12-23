@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #09090B;
+    color: #FAFAFA;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  select, option {
+    background-color: #121216;
+    color: #FAFAFA;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Dedicated E-Ticket Print Layout — prints crisp black-on-white boarding pass */
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-boarding-pass,
+  #printable-boarding-pass * {
+    visibility: visible !important;
+  }
+  #printable-boarding-pass {
+    position: fixed !important;
+    inset: 16mm auto auto 50% !important;
+    transform: translateX(-50%) !important;
+    width: 420px !important;
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: 1.5px solid #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

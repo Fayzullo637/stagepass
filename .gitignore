@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.coverage
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# SQLite Runtime Artifacts (auto-bootstrapped from schema.sql + seed_data.py)
+database/*.db
+database/*.db-wal
+database/*.db-shm
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Large Generated Submission Archives, Private Cheat Sheet & OS Files
+*.zip
+LMS_SUBMISSION/
+STAGEPASS_DEMO_CHEATSHEET.txt
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,27 @@
+# Render.com Blueprint — 1-Click Auto-Deploy from GitHub
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: stagepass-tashkent
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: STAGEPASS_APP_ENV
+        value: production
+      - key: STAGEPASS_SECRET_KEY
+        generateValue: true
+      - key: STAGEPASS_REGISTER_BALANCE
+        value: "0"
+      - key: STAGEPASS_CORS_ORIGINS
+        value: "*"
+      # Optional: uncomment below when upgrading to a Render plan with Persistent Disk
+      # - key: STAGEPASS_DB_PATH
+      #   value: /var/data/stagepass.db
+    # disk:
+    #   name: stagepass-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

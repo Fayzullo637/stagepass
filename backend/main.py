@@ -10,7 +10,12 @@ Architecture:
 
 from __future__ import annotations
 
+import asyncio
+import logging
+import os
 import sys
+import urllib.request
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -28,15 +33,55 @@ from backend.core.realtime import event_hub
 from backend.routers import admin, auth, catalog, database_lab, marketplace, orders, studio
 from database.seed_data import build_database
 
+logger = logging.getLogger("stagepass.keepalive")
+
 # Auto-bootstrap database on fresh deploy (e.g., Render / Docker container startup)
 if not settings.DB_PATH.exists():
     build_database(settings.DB_PATH, export_sql=False)
 init_db_pragmas()
 
+
+async def _render_keepalive_loop(base_url: str, interval_sec: int = 540) -> None:
+    """Send a lightweight external HTTPS GET to /ping every 9 minutes on Render."""
+    ping_url = f"{base_url.rstrip('/')}/ping"
+
+    def _do_ping() -> int:
+        req = urllib.request.Request(ping_url, headers={"User-Agent": "stagepass-keepalive/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            return int(resp.status)
+
+    while True:
+        await asyncio.sleep(interval_sec)
+        try:
+            code = await asyncio.to_thread(_do_ping)
+            logger.info("Keep-alive ping %s -> HTTP %s", ping_url, code)
+        except Exception as exc:
+            logger.warning("Keep-alive ping failed (%s): %s", ping_url, exc)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    keepalive_task = None
+    render_url = os.getenv("RENDER_EXTERNAL_URL", "").strip()
+    if render_url and os.getenv("STAGEPASS_DISABLE_SELF_PING", "").lower() not in ("1", "true"):
+        interval = max(180, int(os.getenv("STAGEPASS_KEEPALIVE_SECONDS", "540")))
+        keepalive_task = asyncio.create_task(_render_keepalive_loop(render_url, interval))
+    try:
+        yield
+    finally:
+        if keepalive_task is not None:
+            keepalive_task.cancel()
+            try:
+                await keepalive_task
+            except asyncio.CancelledError:
+                pass
+
+
 app = FastAPI(
     title=settings.APP_NAME,
     description="Tashkent Live Event Ticketing, Multi-Venue Interactive Seat-Map & Relational Database Platform",
     version=settings.APP_VERSION,
+    lifespan=lifespan,
 )
 
 app.add_middleware(
